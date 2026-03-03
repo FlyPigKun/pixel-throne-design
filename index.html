@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素王座：神装开箱 — 游戏策划案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES & RESET
+   ═══════════════════════════════════════════ */
+:root {
+  --bg-deep: #06060f;
+  --bg-body: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-hover: #1c2333;
+  --bg-inset: #0d1117;
+  --border-default: #30363d;
+  --border-muted: #21262d;
+  --border-accent: #3a424d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+  --text-link: #58a6ff;
+  --gold: #FFD700;
+  --gold-dim: #b8971a;
+  --fire: #FF6B4A;
+  --ice: #44CCFF;
+  --thunder: #FFEE44;
+  --holy: #FFFFFF;
+  --dark: #AA44FF;
+  --poison: #44FF88;
+  --earth: #CC8844;
+  --rank-a: #4CAF50;
+  --rank-s: #2196F3;
+  --rank-ss: #9C27B0;
+  --rank-sss: #FF1744;
+  --q-common: #9e9e9e;
+  --q-magic: #4CAF50;
+  --q-superior: #2196F3;
+  --q-rare: #9C27B0;
+  --q-elite: #FF9800;
+  --q-epic: #f44336;
+  --q-legend: #d32f2f;
+  --q-eternal: #FF69B4;
+  --q-mythical: #E040FB;
+  --accent-blue: #58a6ff;
+  --accent-green: #3fb950;
+  --accent-orange: #d29922;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.12);
+  --shadow-glow: 0 0 20px rgba(88, 166, 255, .08);
+  --max-width: 1012px;
+  --nav-height: 56px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 24px);
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(88, 166, 255, .3);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-accent); }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(13, 17, 23, .85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--gold);
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(255, 215, 0, .4);
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.nav-links a.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+/* ═══════════════════════════════════════════
+   HERO BANNER
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  padding: 80px 24px 64px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 300px at 50% 0%, rgba(255,215,0,.06) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 20% 80%, rgba(68,204,255,.04) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 80% 80%, rgba(170,68,255,.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(88,166,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88,166,255,.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 20%, transparent 70%);
+}
+
+.hero-pixels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pixel-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  opacity: 0;
+  animation: pixelFloat 6s ease-in-out infinite;
+}
+
+@keyframes pixelFloat {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50% { opacity: .6; transform: translateY(-20px); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  background: var(--bg-card);
+  position: relative;
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+.hero h1 {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.hero h1 .gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #FFA500 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: var(--font-pixel);
+  font-size: clamp(8px, 1.5vw, 11px);
+  color: var(--gold-dim);
+  margin-top: 12px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.hero-desc {
+  max-width: 580px;
+  margin: 24px auto 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  position: relative;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.tag-fire { color: var(--fire); border-color: rgba(255,107,74,.3); background: rgba(255,107,74,.08); }
+.tag-ice { color: var(--ice); border-color: rgba(68,204,255,.3); background: rgba(68,204,255,.08); }
+.tag-purple { color: var(--accent-purple); border-color: rgba(188,140,255,.3); background: rgba(188,140,255,.08); }
+.tag-gold { color: var(--gold); border-color: rgba(255,215,0,.3); background: rgba(255,215,0,.08); }
+.tag-green { color: var(--accent-green); border-color: rgba(63,185,80,.3); background: rgba(63,185,80,.08); }
+.tag-blue { color: var(--accent-blue); border-color: rgba(88,166,255,.3); background: rgba(88,166,255,.08); }
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+   ═══════════════════════════════════════════ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION
+   ═══════════════════════════════════════════ */
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.section:last-child { border-bottom: none; }
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title .icon {
+  font-size: 20px;
+  opacity: .8;
+}
+
+.section-desc {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS GRID
+   ═══════════════════════════════════════════ */
+.card-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card p, .card li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.card ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.card ul li {
+  padding: 4px 0;
+  padding-left: 18px;
+  position: relative;
+}
+
+.card ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════
+   INFO BOX (GitHub-style alert/note)
+   ═══════════════════════════════════════════ */
+.info-box {
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border-left: 4px solid;
+  background: var(--bg-card);
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.info-box.blue { border-color: var(--accent-blue); }
+.info-box.green { border-color: var(--accent-green); }
+.info-box.gold { border-color: var(--gold); }
+.info-box.purple { border-color: var(--accent-purple); }
+.info-box.red { border-color: var(--accent-red); }
+
+.info-box strong {
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════
+   TABLES (GitHub-style)
+   ═══════════════════════════════════════════ */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  background: var(--bg-card);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-muted);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:hover { background: rgba(88,166,255,.04); }
+
+/* ═══════════════════════════════════════════
+   BADGES
+   ═══════════════════════════════════════════ */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-fire { background: rgba(255,107,74,.15); color: var(--fire); }
+.badge-ice { background: rgba(68,204,255,.15); color: var(--ice); }
+.badge-thunder { background: rgba(255,238,68,.15); color: var(--thunder); }
+.badge-holy { background: rgba(255,255,255,.12); color: #ddd; }
+.badge-dark { background: rgba(170,68,255,.15); color: var(--dark); }
+.badge-poison { background: rgba(68,255,136,.15); color: var(--poison); }
+.badge-earth { background: rgba(204,136,68,.15); color: var(--earth); }
+
+.badge-a { background: rgba(76,175,80,.15); color: var(--rank-a); }
+.badge-s { background: rgba(33,150,243,.15); color: var(--rank-s); }
+.badge-ss { background: rgba(156,39,176,.15); color: var(--rank-ss); }
+.badge-sss { background: rgba(255,23,68,.15); color: var(--rank-sss); }
+
+/* quality badges */
+.qb { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; font-family: var(--font-mono); }
+.qb-common { background: rgba(158,158,158,.15); color: var(--q-common); }
+.qb-magic { background: rgba(76,175,80,.15); color: var(--q-magic); }
+.qb-superior { background: rgba(33,150,243,.15); color: var(--q-superior); }
+.qb-rare { background: rgba(156,39,176,.15); color: var(--q-rare); }
+.qb-elite { background: rgba(255,152,0,.15); color: var(--q-elite); }
+.qb-epic { background: rgba(244,67,54,.15); color: var(--q-epic); }
+.qb-legend { background: rgba(211,47,47,.15); color: var(--q-legend); }
+.qb-eternal { background: rgba(255,105,180,.15); color: var(--q-eternal); }
+.qb-mythical { background: rgba(224,64,251,.15); color: var(--q-mythical); }
+
+/* ═══════════════════════════════════════════
+   ELEMENT CYCLE DIAGRAM
+   ═══════════════════════════════════════════ */
+.element-cycle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.cycle-ring {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.cycle-node {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid;
+  background: var(--bg-card);
+  z-index: 2;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.cycle-node:hover {
+  transform: scale(1.15);
+}
+
+.cycle-node.fire { top: 0; left: 50%; transform: translateX(-50%); color: var(--fire); border-color: var(--fire); box-shadow: 0 0 12px rgba(255,107,74,.2); }
+.cycle-node.ice { top: 20%; right: 2%; color: var(--ice); border-color: var(--ice); box-shadow: 0 0 12px rgba(68,204,255,.2); }
+.cycle-node.thunder { bottom: 10%; right: 8%; color: var(--thunder); border-color: var(--thunder); box-shadow: 0 0 12px rgba(255,238,68,.2); }
+.cycle-node.holy { bottom: 10%; left: 8%; color: #ddd; border-color: #888; box-shadow: 0 0 12px rgba(255,255,255,.1); }
+.cycle-node.dark { top: 20%; left: 2%; color: var(--dark); border-color: var(--dark); box-shadow: 0 0 12px rgba(170,68,255,.2); }
+.cycle-node.poison { bottom: -8%; left: 50%; transform: translateX(-50%); color: var(--poison); border-color: var(--poison); box-shadow: 0 0 12px rgba(68,255,136,.2); }
+.cycle-node.earth-center { top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--earth); border-color: var(--earth); box-shadow: 0 0 12px rgba(204,136,68,.2); font-size: 10px; width: 48px; height: 48px; }
+
+.cycle-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cycle-svg line {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: .4;
+}
+
+/* ═══════════════════════════════════════════
+   FLOWCHART
+   ═══════════════════════════════════════════ */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.flow-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 14px 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 180px;
+  position: relative;
+  transition: border-color .2s;
+}
+
+.flow-node:hover { border-color: var(--accent-blue); }
+
+.flow-node.highlight {
+  border-color: var(--gold);
+  background: rgba(255,215,0,.05);
+}
+
+.flow-node .flow-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.flow-arrow {
+  width: 2px;
+  height: 24px;
+  background: var(--border-default);
+  position: relative;
+}
+
+.flow-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--border-default);
+}
+
+.flow-branch {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flow-branch .flow-node {
+  min-width: 120px;
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+.flow-branch-line {
+  width: 80%;
+  max-width: 500px;
+  height: 2px;
+  background: var(--border-default);
+  position: relative;
+}
+
+.flow-branch-line::before,
+.flow-branch-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 16px;
+  background: var(--border-default);
+}
+
+.flow-branch-line::before { left: 0; }
+.flow-branch-line::after { right: 0; }
+
+/* ═══════════════════════════════════════════
+   TIMELINE
+   ═══════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--border-default);
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 28px 0;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-dot {
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-body);
+  border: 2px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.tl-item.active .tl-dot {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(88,166,255,.1);
+}
+
+.tl-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+
+.tl-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tl-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.tl-unlock {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(63,185,80,.1);
+  color: var(--accent-green);
+  border: 1px solid rgba(63,185,80,.2);
+}
+
+/* ═══════════════════════════════════════════
+   STAT GRID
+   ═══════════════════════════════════════════ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   ROADMAP
+   ═══════════════════════════════════════════ */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.roadmap-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-card .version-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.roadmap-card .v2 { background: rgba(88,166,255,.12); color: var(--accent-blue); }
+.roadmap-card .v3 { background: rgba(188,140,255,.12); color: var(--accent-purple); }
+
+.roadmap-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.roadmap-list {
+  list-style: none;
+}
+
+.roadmap-list li {
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roadmap-list li .check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.roadmap-list li.done .check {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+/* ═══════════════════════════════════════════
+   CODE BLOCK
+   ═══════════════════════════════════════════ */
+.code-block {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: var(--text-secondary);
+  margin: 16px 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  background: rgba(88,166,255,.08);
+  color: var(--accent-blue);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-default);
+}
+
+.footer .pixel-crown {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   INLINE LIST
+   ═══════════════════════════════════════════ */
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* ═══════════════════════════════════════════
+   ELEMENT COLORS FOR TEXT
+   ═══════════════════════════════════════════ */
+.c-fire { color: var(--fire); }
+.c-ice { color: var(--ice); }
+.c-thunder { color: var(--thunder); }
+.c-holy { color: #ddd; }
+.c-dark { color: var(--dark); }
+.c-poison { color: var(--poison); }
+.c-earth { color: var(--earth); }
+.c-gold { color: var(--gold); }
+.c-blue { color: var(--accent-blue); }
+.c-green { color: var(--accent-green); }
+.c-red { color: var(--accent-red); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero { padding: 48px 16px 40px; }
+  .container { padding: 0 16px; }
+  .section { padding: 32px 0; }
+  .nav-inner { padding: 0 12px; gap: 16px; }
+  .nav-logo { font-size: 8px; }
+  .nav-links a { padding: 4px 8px; font-size: 12px; }
+  .cycle-ring { width: 240px; height: 240px; }
+  .cycle-node { width: 44px; height: 44px; font-size: 9px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow-branch { flex-direction: column; align-items: center; }
+}
+
+/* ═══════════════════════════════════════════
+   INTERSECTION OBSERVER ANIMATION
+   ═══════════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   CURRENCY ICONS
+   ═══════════════════════════════════════════ */
+.cur {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.cur-gold { color: var(--gold); }
+.cur-dia { color: var(--ice); }
+.cur-sta { color: var(--accent-green); }
+
+/* ═══════════════════════════════════════════
+   MINI PIXEL ART (CSS)
+   ═══════════════════════════════════════════ */
+.pixel-sword {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(to right, var(--gold) 4px, transparent 4px) 8px 0px / 4px 4px no-repeat,
+    linear-gradient(to right, var(--gold) 4px, transparent 4px) 4px 4px / 4px 4px no-repeat,
+    linear-gradient(to right, #aaa 4px, transparent 4px) 0px 8px / 4px 4px no-repeat,
+    linear-gradient(to right, #888 4px, transparent 4px) 0px 12px / 4px 4px no-repeat;
+}
+
+.pixel-shield {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(to right, var(--accent-blue) 12px, transparent 0) 2px 0px / 12px 4px no-repeat,
+    linear-gradient(to right, var(--accent-blue) 16px, transparent 0) 0px 4px / 16px 4px no-repeat,
+    linear-gradient(to right, var(--accent-blue) 12px, transparent 0) 2px 8px / 12px 4px no-repeat,
+    linear-gradient(to right, var(--accent-blue) 8px, transparent 0) 4px 12px / 8px 4px no-repeat;
+}
+
+.pixel-gem {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(to right, var(--ice) 8px, transparent 0) 3px 0px / 8px 4px no-repeat,
+    linear-gradient(to right, var(--ice) 14px, transparent 0) 0px 4px / 14px 6px no-repeat,
+    linear-gradient(to right, var(--ice) 8px, transparent 0) 3px 10px / 8px 4px no-repeat;
+}
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+   ═══════════════════════════════════════════ */
+.progress-bar {
+  height: 6px;
+  background: var(--border-muted);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">PIXEL THRONE</div>
+    <ul class="nav-links">
+      <li><a href="#overview">概述</a></li>
+      <li><a href="#gameplay">玩法</a></li>
+      <li><a href="#heroes">英雄</a></li>
+      <li><a href="#equipment">装备</a></li>
+      <li><a href="#economy">经济</a></li>
+      <li><a href="#flow">流程</a></li>
+      <li><a href="#tutorial">引导</a></li>
+      <li><a href="#stats">数据</a></li>
+      <li><a href="#roadmap">规划</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════ HERO BANNER ═══════ -->
+<header class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-pixels" id="heroPixels"></div>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    策划案 v1.0 · 内部文档
+  </div>
+  <h1><span class="gold">像素王座</span>：神装开箱</h1>
+  <div class="hero-sub">「 开箱一时爽，一直开箱一直爽 」</div>
+  <p class="hero-desc">
+    元素裂隙撕裂了世界，六大元素力量失衡。传说中的英雄身披神装，
+    深入18层地下城，探索、战斗、收集——一款为抖音打造的像素风放置RPG。
+  </p>
+  <div class="hero-tags">
+    <span class="tag tag-fire">🎮 放置RPG</span>
+    <span class="tag tag-ice">⚔️ 地牢探索</span>
+    <span class="tag tag-purple">🎁 开箱抽卡</span>
+    <span class="tag tag-gold">📱 抖音小游戏</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ═══════ SECTION: 游戏概述 ═══════ -->
+  <section class="section fade-in" id="overview">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> 游戏概述</h2>
+    </div>
+
+    <div class="info-box blue">
+      <strong>世界观：</strong>元素裂隙在世界中撕开，释放出六大失衡的元素力量。深渊怪物苏醒，传说英雄身披彩色神装降临，深入18层地下城迎击黑暗。越深入，越危险——但奖励也越丰厚。
+    </div>
+
+    <div class="card-grid card-grid-3" style="margin-top:20px;">
+      <div class="card">
+        <div class="card-accent" style="background: linear-gradient(90deg, var(--fire), var(--gold));"></div>
+        <h3>🎯 游戏类型</h3>
+        <p>放置RPG + 地牢探索 + 开箱抽卡</p>
+        <p style="margin-top:8px;">像素风格，碎片化体验，强调收集与成长快感</p>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));"></div>
+        <h3>📱 目标平台</h3>
+        <p>抖音小游戏（TikTok SDK）</p>
+        <p style="margin-top:8px;">同时支持 H5 网页端，HTML5 Canvas 纯绘制</p>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background: linear-gradient(90deg, var(--accent-green), var(--ice));"></div>
+        <h3>👥 目标用户</h3>
+        <p>抖音休闲玩家、碎片时间玩家</p>
+        <p style="margin-top:8px;">收集控 / 开箱爱好者 / 挂机放置党</p>
+      </div>
+    </div>
+
+    <div class="info-box gold" style="margin-top:20px;">
+      <strong>技术栈：</strong>Vanilla JavaScript（ES6+）+ HTML5 Canvas 纯绘制，无框架依赖。23个JS模块 + 6个JSON数据文件 + ~8000个素材资源。
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 核心玩法 ═══════ -->
+  <section class="section fade-in" id="gameplay">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎮</span> 核心玩法</h2>
+      <p class="section-desc">三大核心系统驱动游戏循环：探索发现 → 战斗获取 → 开箱强化 → 继续探索</p>
+    </div>
+
+    <!-- 地下城探索 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-accent" style="background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));"></div>
+      <h3>🗺️ 地下城探索</h3>
+      <p>程序生成的网格地图，俯视角探索。点击相邻格子移动，逐步揭开战争迷雾，触发各类事件。</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+        <div>
+          <strong style="font-size:13px;">地图规模</strong>
+          <p style="font-size:13px;">15个可玩层 + 3个隐藏层<br>网格从 <code>10×10</code> 逐步扩大至 <code>18×18</code></p>
+        </div>
+        <div>
+          <strong style="font-size:13px;">战力推荐</strong>
+          <p style="font-size:13px;">第1层：200 战力<br>第15层：5,000,000 战力</p>
+        </div>
+        <div>
+          <strong style="font-size:13px;">环境词缀 (3层起)</strong>
+          <p style="font-size:13px;">
+            <span class="c-ice">冰封</span>·<span class="c-fire">熔岩</span>·<span class="c-poison">瘴气</span>·<span class="c-dark">暗域</span>·<span class="c-holy">圣域</span>
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <strong style="font-size:13px;">16种格子类型</strong>
+        <div class="inline-list" style="margin-top:8px;">
+          <span class="badge badge-fire">怪物 25%</span>
+          <span class="badge badge-ss">精英 5%</span>
+          <span class="badge badge-sss">Boss ×1</span>
+          <span class="badge" style="background:rgba(255,215,0,.12);color:var(--gold);">宝箱 8%</span>
+          <span class="badge badge-ice">商人 3%</span>
+          <span class="badge badge-dark">祭坛 4%</span>
+          <span class="badge" style="background:rgba(255,152,0,.12);color:#FF9800;">陷阱 6%</span>
+          <span class="badge badge-earth">楼梯</span>
+          <span class="badge badge-poison">传送阵 2%</span>
+          <span class="badge" style="background:rgba(158,158,158,.12);color:#aaa;">墓碑 3%</span>
+          <span class="badge" style="background:rgba(255,215,0,.2);color:var(--gold);">黄金史莱姆 1%</span>
+          <span class="badge" style="background:rgba(88,166,255,.12);color:var(--accent-blue);">隐藏墙 3%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 战斗系统 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-accent" style="background: linear-gradient(90deg, var(--fire), var(--thunder));"></div>
+      <h3>⚔️ 战斗系统</h3>
+      <p>半自动回合制，60 FPS 流畅动画。普攻每 1.5 秒自动触发，技能手动释放（最多3个），可随时撤退。</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:16px;">
+        <div>
+          <strong style="font-size:13px;">动画流水线</strong>
+          <ul style="list-style:none; font-size:13px; color:var(--text-secondary);">
+            <li>▸ 普攻: 400ms冲刺 → 命中帧 → 15px击退 → 返回</li>
+            <li>▸ 技能: 200ms蓄力 → 特效 → 伤害数字上浮</li>
+            <li>▸ 暴击: 80ms顿帧 + 6px震屏 + 150ms白闪</li>
+            <li>▸ 连击: 3秒窗口累计命中数</li>
+            <li>▸ 死亡: 600ms淡出</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-size:13px;">Boss机制</strong>
+          <ul style="list-style:none; font-size:13px; color:var(--text-secondary);">
+            <li>▸ 第7层起：Boss拥有元素护盾（20%最大血量）</li>
+            <li>▸ 需要克制元素攻击才能高效破盾</li>
+            <li>▸ 30秒未击败：狂暴状态（ATK ×5）</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Element Cycle -->
+      <div style="margin-top:20px;">
+        <strong style="font-size:13px; display:block; text-align:center; margin-bottom:8px;">元素克制循环（优势 +25% / 劣势 -25%）</strong>
+        <div class="element-cycle">
+          <div class="cycle-ring">
+            <svg class="cycle-svg" viewBox="0 0 280 280">
+              <!-- Fire→Ice -->
+              <line x1="140" y1="30" x2="248" y2="72" stroke="var(--fire)"/>
+              <!-- Ice→Thunder -->
+              <line x1="248" y1="72" x2="230" y2="220" stroke="var(--ice)"/>
+              <!-- Thunder→Holy -->
+              <line x1="230" y1="220" x2="50" y2="220" stroke="var(--thunder)"/>
+              <!-- Holy→Dark -->
+              <line x1="50" y1="220" x2="32" y2="72" stroke="#888"/>
+              <!-- Dark→Poison -->
+              <line x1="32" y1="72" x2="140" y2="258" stroke="var(--dark)"/>
+              <!-- Poison→Fire -->
+              <line x1="140" y1="258" x2="140" y2="30" stroke="var(--poison)"/>
+            </svg>
+            <div class="cycle-node fire">火</div>
+            <div class="cycle-node ice">冰</div>
+            <div class="cycle-node thunder">雷</div>
+            <div class="cycle-node holy">圣</div>
+            <div class="cycle-node dark">暗</div>
+            <div class="cycle-node poison">毒</div>
+            <div class="cycle-node earth-center">岩</div>
+          </div>
+        </div>
+        <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:4px;">岩属性为中立，无克制关系</p>
+      </div>
+    </div>
+
+    <!-- 开箱抽卡 -->
+    <div class="card">
+      <div class="card-accent" style="background: linear-gradient(90deg, var(--gold), var(--dark));"></div>
+      <h3>🎁 开箱抽卡</h3>
+      <p>双卡池系统，装备用金币，英雄用钻石，各有独立保底。</p>
+
+      <div class="table-wrapper" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr><th>卡池</th><th>单抽</th><th>十连</th><th>货币</th><th>保底</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>装备开箱</strong></td>
+              <td><span class="cur cur-gold">💰 100</span></td>
+              <td><span class="cur cur-gold">💰 900</span></td>
+              <td>金币</td>
+              <td>50次未出史诗 → 保底精英+</td>
+            </tr>
+            <tr>
+              <td><strong>英雄召唤</strong></td>
+              <td><span class="cur cur-dia">💎 300</span></td>
+              <td><span class="cur cur-dia">💎 2,700</span></td>
+              <td>钻石</td>
+              <td>30次未出S → 保底S级</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box green" style="margin-top:12px;">
+        <strong>保底安全网：</strong>连续10次普通品质 → 下次翻倍概率。连续50次无史诗+ → 保底精英级以上。
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 英雄系统 ═══════ -->
+  <section class="section fade-in" id="heroes">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🦸</span> 英雄系统</h2>
+      <p class="section-desc">35位英雄横跨7大元素 × 4个稀有度。最多5人编队出战，同元素英雄触发羁绊加成。</p>
+    </div>
+
+    <!-- Rarity Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>稀有度</th><th>数量</th><th>颜色</th><th>召唤概率</th><th>定位</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-a">A 级</span></td>
+            <td>14</td>
+            <td style="color:var(--rank-a);">■ 绿色</td>
+            <td>50%</td>
+            <td>基础入门，成长有限</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-s">S 级</span></td>
+            <td>7</td>
+            <td style="color:var(--rank-s);">■ 蓝色</td>
+            <td>30%</td>
+            <td>中坚力量，特殊技能</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-ss">SS 级</span></td>
+            <td>8</td>
+            <td style="color:var(--rank-ss);">■ 紫色</td>
+            <td>15%</td>
+            <td>强力输出，改变战局</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-sss">SSS 级</span></td>
+            <td>6</td>
+            <td style="color:var(--rank-sss);">■ 红色</td>
+            <td>5%</td>
+            <td>终极英雄，初始锁定</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:20px;">
+      <div class="card">
+        <h3>🌈 7大元素</h3>
+        <div class="inline-list">
+          <span class="badge badge-fire">🔥 火</span>
+          <span class="badge badge-ice">❄️ 冰</span>
+          <span class="badge badge-thunder">⚡ 雷</span>
+          <span class="badge badge-holy">✨ 圣</span>
+          <span class="badge badge-dark">🌙 暗</span>
+          <span class="badge badge-poison">☠️ 毒</span>
+          <span class="badge badge-earth">🪨 岩</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>⭐ 星级系统</h3>
+        <p>1-7星升级，需要英雄碎片（重复抽取获得）</p>
+        <p style="margin-top:6px; font-family: var(--font-mono); font-size:12px; color:var(--text-muted);">
+          倍率: 1.0 → 1.25 → 1.55 → 1.9 → 2.4 → 3.0 → 3.8
+        </p>
+      </div>
+      <div class="card">
+        <h3>🎭 9种职业定位</h3>
+        <p style="font-size:13px;">爆发输出 · 持久输出 · 持续伤害 · 坦克 · 治疗 · 刺客 · 玻璃炮 · AOE群伤 · 控制</p>
+      </div>
+      <div class="card">
+        <h3>🔗 元素羁绊</h3>
+        <ul>
+          <li>2同元素：+15-20% 对应属性</li>
+          <li>3同元素：更强加成 + 特殊效果</li>
+          <li>3元素共鸣：全属性 +15%</li>
+          <li>5元素共鸣：全属性 +30%，暴击 +10%</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 装备系统 ═══════ -->
+  <section class="section fade-in" id="equipment">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🗡️</span> 装备系统</h2>
+      <p class="section-desc">3个装备槽位，9个品质阶梯，指数级属性成长。集齐套装触发额外加成。</p>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <div class="card">
+        <h3><span class="pixel-sword"></span> 武器</h3>
+        <p>主属性：<strong class="c-fire">攻击力</strong></p>
+        <p>副属性：暴击率</p>
+      </div>
+      <div class="card">
+        <h3><span class="pixel-shield"></span> 神器</h3>
+        <p>主属性：<strong class="c-green">生命值</strong></p>
+        <p>副属性：防御力</p>
+      </div>
+      <div class="card">
+        <h3><span class="pixel-gem"></span> 符文</h3>
+        <p>主属性：<strong class="c-blue">防御力</strong></p>
+        <p>副属性：生命值</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px; font-size:15px; font-weight:600;">品质阶梯</h3>
+    <div class="table-wrapper" style="margin-top:8px;">
+      <table>
+        <thead>
+          <tr><th>品质</th><th>颜色</th><th>属性倍率</th><th>抽取概率</th><th>分解金币</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="qb qb-common">普通</span></td><td>灰</td><td>×1.0</td><td>35%</td><td>10</td></tr>
+          <tr><td><span class="qb qb-magic">魔法</span></td><td>绿</td><td>×1.8</td><td>25%</td><td>30</td></tr>
+          <tr><td><span class="qb qb-superior">优秀</span></td><td>蓝</td><td>×3.5</td><td>18%</td><td>80</td></tr>
+          <tr><td><span class="qb qb-rare">稀有</span></td><td>紫</td><td>×7.0</td><td>10%</td><td>200</td></tr>
+          <tr><td><span class="qb qb-elite">精英</span></td><td>橙</td><td>×14.0</td><td>6%</td><td>600</td></tr>
+          <tr><td><span class="qb qb-epic">史诗</span></td><td>红</td><td>×28.0</td><td>3.5%</td><td>2,000</td></tr>
+          <tr><td><span class="qb qb-legend">传说</span></td><td>暗红</td><td>×55.0</td><td>1.5%</td><td>6,000</td></tr>
+          <tr><td><span class="qb qb-eternal">永恒</span></td><td>粉</td><td>×100.0</td><td>0.8%</td><td>15,000</td></tr>
+          <tr><td><span class="qb qb-mythical">神话</span></td><td>紫红</td><td>×200.0</td><td>0.2%</td><td>50,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box purple" style="margin-top:16px;">
+      <strong>套装效果：</strong>2件套 → 攻击力 +10%　｜　3件套 → 攻击 +15%，生命 +15%，防御 +10%
+    </div>
+
+    <p style="font-size:13px; color:var(--text-muted); margin-top:8px;">
+      装备最高等级 50，强化费用公式：<code>50 × 1.3^n</code>（指数增长）
+    </p>
+  </section>
+
+  <!-- ═══════ SECTION: 经济系统 ═══════ -->
+  <section class="section fade-in" id="economy">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">💰</span> 经济系统</h2>
+      <p class="section-desc">三种核心货币驱动游戏经济循环，付费设计温和友好。</p>
+    </div>
+
+    <!-- Currencies -->
+    <div class="card-grid card-grid-3">
+      <div class="card">
+        <div class="card-accent" style="background: var(--gold);"></div>
+        <h3 style="color:var(--gold);">💰 金币</h3>
+        <p><strong>获取：</strong>战斗、宝箱、分解装备、离线收益、任务</p>
+        <p><strong>用途：</strong>装备开箱、强化、商店购买</p>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background: var(--ice);"></div>
+        <h3 style="color:var(--ice);">💎 钻石</h3>
+        <p><strong>获取：</strong>Boss击杀、任务、签到、付费礼包</p>
+        <p><strong>用途：</strong>英雄召唤、高级商店</p>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background: var(--accent-green);"></div>
+        <h3 style="color:var(--accent-green);">⚡ 体力</h3>
+        <p><strong>获取：</strong>自然恢复(1/5分钟)、签到、药水</p>
+        <p><strong>用途：</strong>每移动一格消耗1体力</p>
+      </div>
+    </div>
+
+    <!-- Offline & Shop -->
+    <div class="info-box blue" style="margin-top:20px;">
+      <strong>离线收益：</strong>最长累积12小时 ｜ 金币 10/分钟 × 60%效率 × 当前层数 ｜ 经验 5/分钟 × 60%效率 ｜ 回归弹窗展示总收益
+    </div>
+
+    <h3 style="margin-top:24px; font-size:15px; font-weight:600;">付费礼包设计</h3>
+    <div class="table-wrapper" style="margin-top:8px;">
+      <table>
+        <thead>
+          <tr><th>礼包</th><th>价格</th><th>内容</th><th>定位</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>新手限时 (24h)</td><td style="color:var(--accent-green);">¥1</td><td>500💎 + 5000金 + 3英雄券</td><td>破冰引导</td></tr>
+          <tr><td>冒险者礼包</td><td style="color:var(--accent-green);">¥6</td><td>680💎 + 10000金 + 5英雄券</td><td>首充引导</td></tr>
+          <tr><td>裂隙周卡</td><td style="color:var(--accent-blue);">¥12</td><td>100💎/天 × 7天</td><td>轻度付费</td></tr>
+          <tr><td>裂隙月卡</td><td style="color:var(--accent-blue);">¥30</td><td>150💎/天 × 30天</td><td>标准通行</td></tr>
+          <tr><td>裂隙战令</td><td style="color:var(--accent-purple);">¥48</td><td>解锁高级通行证奖励线</td><td>核心付费</td></tr>
+          <tr><td>成长基金</td><td style="color:var(--accent-orange);">¥68</td><td>阶段返利 500/2000/5000💎</td><td>长线投资</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:16px;">
+      <div class="card">
+        <h3>🎖️ 战令系统</h3>
+        <p>50级战令，免费 + 付费双轨奖励</p>
+        <p style="margin-top:6px; font-size:13px;">满级可获：<span class="c-blue">5000💎</span> + <span class="c-gold">20英雄券</span>（付费线）</p>
+      </div>
+      <div class="card">
+        <h3>🏪 钻石商店</h3>
+        <ul>
+          <li>100💎 → 5000金币</li>
+          <li>200💎 → 装备券×10</li>
+          <li>300💎 → 英雄券×5</li>
+          <li>50💎 → 60体力</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 游戏流程 ═══════ -->
+  <section class="section fade-in" id="flow">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔄</span> 游戏流程</h2>
+      <p class="section-desc">完整的游戏循环：从启动到日常，每个环节环环相扣。</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-node highlight">
+        <strong>🎮 启动游戏</strong>
+        <div class="flow-sub">加载存档 / 创建新角色</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <strong>🎁 领取离线收益</strong>
+        <div class="flow-sub">弹窗展示累积的金币与经验</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <strong>📋 日常签到 & 任务</strong>
+        <div class="flow-sub">7天循环签到 + 3~5个日常任务</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node highlight" style="border-color:var(--accent-blue);">
+        <strong>🏠 主界面 — 五大功能页签</strong>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-branch-line"></div>
+      <div class="flow-branch">
+        <div class="flow-node" style="border-color:var(--accent-green);">
+          <strong>🗺️ 探索</strong>
+          <div class="flow-sub">地下城地图</div>
+        </div>
+        <div class="flow-node" style="border-color:var(--gold);">
+          <strong>🎁 开箱</strong>
+          <div class="flow-sub">装备/英雄抽取</div>
+        </div>
+        <div class="flow-node" style="border-color:var(--fire);">
+          <strong>🦸 英雄</strong>
+          <div class="flow-sub">编队/升星</div>
+        </div>
+        <div class="flow-node" style="border-color:var(--accent-purple);">
+          <strong>🏪 商城</strong>
+          <div class="flow-sub">礼包/钻石商店</div>
+        </div>
+        <div class="flow-node" style="border-color:var(--accent-orange);">
+          <strong>📋 任务</strong>
+          <div class="flow-sub">日常/签到/战令</div>
+        </div>
+      </div>
+      <div style="height:8px;"></div>
+      <div class="flow-branch-line"></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <strong>⚔️ 战斗循环</strong>
+        <div class="flow-sub">探索触发 → 半自动战斗 → 获取金币/经验/装备</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node">
+        <strong>📈 成长强化</strong>
+        <div class="flow-sub">开箱强化装备 → 召唤升星英雄 → 提升战力</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node highlight">
+        <strong>🔄 推进更深层 → 循环</strong>
+        <div class="flow-sub">挑战下一层Boss / 自动存档每10秒 / 每日0点重置</div>
+      </div>
+    </div>
+
+    <div class="info-box gold" style="margin-top:16px;">
+      <strong>留存设计关键节点：</strong>Day1 新手教程+¥1礼包 → Day2 离线收益惊喜 → Day3-7 签到递增 → Day7 大奖里程碑 → 中期 Boss卡关推升付费 → 长期 战令+SSS英雄收集
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 新手引导 ═══════ -->
+  <section class="section fade-in" id="tutorial">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📚</span> 新手引导</h2>
+      <p class="section-desc">设计理念：教会他玩 → 让他变强 → 告诉他怎么更强。6个阶段，约30分钟完成。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item active">
+        <div class="tl-dot">1</div>
+        <div class="tl-time">0 ~ 2 分钟</div>
+        <div class="tl-title">初入裂隙</div>
+        <div class="tl-desc">世界观剧情引入，赠送烈焰法师 + 2000金币 + 500钻石。</div>
+        <span class="tl-unlock">解锁：探索页签</span>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-dot">2</div>
+        <div class="tl-time">2 ~ 5 分钟</div>
+        <div class="tl-title">首次战斗</div>
+        <div class="tl-desc">引导点击怪物格子，自动击败史莱姆，体验战斗流程。</div>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-dot">3</div>
+        <div class="tl-time">5 ~ 10 分钟</div>
+        <div class="tl-title">装备之路</div>
+        <div class="tl-desc">引导首次开箱，获得装备并穿戴，感受战力提升。</div>
+        <span class="tl-unlock">解锁：开箱页签</span>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-dot">4</div>
+        <div class="tl-time">10 ~ 18 分钟</div>
+        <div class="tl-title">英雄召唤</div>
+        <div class="tl-desc">引导召唤英雄、设置编队、查看技能效果。</div>
+        <span class="tl-unlock">解锁：英雄页签</span>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">5</div>
+        <div class="tl-time">18 ~ 25 分钟</div>
+        <div class="tl-title">首次卡关</div>
+        <div class="tl-desc">第4层Boss击败后，引导强化装备/十连抽/重组队伍。</div>
+        <span class="tl-unlock">解锁：任务页签</span>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">6</div>
+        <div class="tl-time">25 ~ 30 分钟</div>
+        <div class="tl-title">商城引导</div>
+        <div class="tl-desc">完成日常任务后，展示商城/礼包/战令系统。</div>
+        <span class="tl-unlock">解锁：商城页签</span>
+      </div>
+    </div>
+
+    <div class="info-box blue" style="margin-top:20px;">
+      <strong>引导UI：</strong>半透明遮罩 + 高亮目标区域 + 手指动画指引 + NPC对话框（底部弹出）+ 未解锁页签灰色锁定
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 数据总览 ═══════ -->
+  <section class="section fade-in" id="stats">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📊</span> 数据总览</h2>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-value c-fire">35</div>
+        <div class="stat-label">英雄总数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value c-blue">7</div>
+        <div class="stat-label">元素类型</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value c-gold">9</div>
+        <div class="stat-label">装备品质阶梯</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--accent-green);">18</div>
+        <div class="stat-label">地下城层数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value c-dark">16</div>
+        <div class="stat-label">格子事件类型</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--accent-orange);">3</div>
+        <div class="stat-label">装备槽位</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--ice);">5</div>
+        <div class="stat-label">最大编队人数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--accent-purple);">50</div>
+        <div class="stat-label">战令等级上限</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--q-mythical);">×200</div>
+        <div class="stat-label">神话品质倍率</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--rank-sss);">7★</div>
+        <div class="stat-label">英雄最高星级</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--accent-green);">23</div>
+        <div class="stat-label">JS 模块数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" style="color:var(--gold);">~8000</div>
+        <div class="stat-label">素材资源文件</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px; font-size:15px; font-weight:600;">地下城层级速览</h3>
+    <div class="table-wrapper" style="margin-top:8px;">
+      <table>
+        <thead>
+          <tr><th>层</th><th>名称</th><th>网格</th><th>推荐战力</th><th>Boss</th><th>金币</th><th>💎</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>翡翠洞窟</td><td>10×10</td><td>200</td><td>史莱姆王</td><td>40</td><td>3</td></tr>
+          <tr><td>3</td><td>冰霜地窟</td><td>11×11</td><td>1,500</td><td>冰霜巨人</td><td>150</td><td>6</td></tr>
+          <tr><td>5</td><td>雷鸣深渊</td><td>12×12</td><td>8,000</td><td>雷霆泰坦</td><td>400</td><td>10</td></tr>
+          <tr><td>7</td><td>圣光圣殿</td><td>13×13</td><td>30,000</td><td>堕落天使</td><td>1,000</td><td>15</td></tr>
+          <tr><td>10</td><td>暗影迷宫</td><td>15×15</td><td>200,000</td><td>暗影领主</td><td>4,000</td><td>25</td></tr>
+          <tr><td>12</td><td>熔岩炼狱</td><td>16×16</td><td>800,000</td><td>炎魔之王</td><td>8,000</td><td>35</td></tr>
+          <tr><td>15</td><td>元素深渊</td><td>18×18</td><td>5,000,000</td><td>深渊之主</td><td>20,000</td><td>50</td></tr>
+          <tr><td style="color:var(--text-muted);">16-18</td><td style="color:var(--text-muted);">??? (锁定)</td><td style="color:var(--text-muted);">—</td><td style="color:var(--text-muted);">—</td><td style="color:var(--text-muted);">—</td><td style="color:var(--text-muted);">—</td><td style="color:var(--text-muted);">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: 未来规划 ═══════ -->
+  <section class="section fade-in" id="roadmap">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🚀</span> 未来规划</h2>
+      <p class="section-desc">数据已预埋，等待版本迭代解锁。</p>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <span class="version-tag v2">v2.0</span>
+        <h4>社交 & 竞技</h4>
+        <ul class="roadmap-list">
+          <li><span class="check"></span> 公会系统 — 组队地下城挑战</li>
+          <li><span class="check"></span> PvP 竞技场 — 实时排位对战</li>
+          <li><span class="check"></span> 第16-18层解锁 — 终极深渊</li>
+          <li><span class="check"></span> 盾牌装备槽位</li>
+        </ul>
+      </div>
+      <div class="roadmap-card">
+        <span class="version-tag v3">v3.0</span>
+        <h4>养成 & 合成</h4>
+        <ul class="roadmap-list">
+          <li><span class="check"></span> 宠物系统 — 收集培养额外加成</li>
+          <li><span class="check"></span> 符文合成 — 高级符文合成制作</li>
+          <li><span class="check"></span> 坐骑 & 翅膀装备槽</li>
+          <li><span class="check"></span> 更多 SSS 英雄</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box purple" style="margin-top:20px;">
+      <strong>预埋数据：</strong>
+      <code>CONFIG.COMING_SOON</code> 已写入4个预告（公会/PvP/宠物/合成）｜
+      <code>CONFIG.EQUIP_SLOTS_FUTURE</code> 已预留盾牌/坐骑/翅膀槽位 ｜
+      6个SSS英雄数据已入库（锁定状态）｜ 全部未来英雄传记已编写完毕
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="pixel-crown">PIXEL THRONE</div>
+    <p>像素王座：神装开箱 · 游戏策划案 v1.0</p>
+    <p style="margin-top:4px;">HTML5 Canvas + Vanilla JS · 抖音小游戏</p>
+  </div>
+</footer>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+// Floating pixel particles in hero
+(function() {
+  const container = document.getElementById('heroPixels');
+  const colors = ['#FFD700', '#FF6B4A', '#44CCFF', '#AA44FF', '#44FF88', '#FFEE44'];
+  for (let i = 0; i < 24; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'pixel-dot';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.background = colors[i % colors.length];
+    dot.style.animationDelay = (Math.random() * 6) + 's';
+    dot.style.animationDuration = (4 + Math.random() * 4) + 's';
+    container.appendChild(dot);
+  }
+})();
+
+// Intersection Observer for fade-in
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+})();
+
+// Active nav highlight on scroll
+(function() {
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active',
+            link.getAttribute('href') === '#' + entry.target.id
+          );
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-80px 0px -60% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+})();
+</script>
+</body>
+</html>
